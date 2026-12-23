@@ -1,6 +1,6 @@
 # Resilience Toolkit
 
-Tools for the analysis work behind resilience and GRC programs: tiering services by impact, checking a dependency map for recovery gaps, checking a unified control set against SOC 2, ISO 27001 and NIST 800-53 and the evidence behind it, and drafting BIAs, DR test plans and audit evidence requests with Claude Code.
+Tools for the analysis work behind resilience and GRC programs: tiering services by impact, checking a dependency map for recovery gaps, checking a unified control set against SOC 2, ISO 27001 and NIST 800-53 and the evidence behind it, and drafting BIAs, continuity plans, DR test plans and audit evidence requests with Claude Code.
 
 All data in this repository is synthetic. The sample is a fictional online retailer with 17 services and 14 controls.
 
@@ -12,10 +12,12 @@ All data in this repository is synthetic. The sample is a fictional online retai
 | [`controls/`](controls/) | Python script that checks a unified control set against framework requirements and the evidence behind each control, and lists what each owner needs to produce. Standard library only. |
 | [`.claude/skills/bia-draft/`](.claude/skills/bia-draft/SKILL.md) | Claude Code skill that drafts a Business Impact Analysis for one service from the inventory and tiering output. |
 | [`.claude/skills/dr-test-plan/`](.claude/skills/dr-test-plan/SKILL.md) | Claude Code skill that drafts a DR test plan, with the recovery sequence taken from the dependency map. |
+| [`.claude/skills/continuity-plan/`](.claude/skills/continuity-plan/SKILL.md) | Claude Code skill that drafts a continuity plan for one business function from the inventory, dependency map, and on-call data. |
 | [`.claude/skills/audit-readiness/`](.claude/skills/audit-readiness/SKILL.md) | Claude Code skill that assesses audit readiness as of the fieldwork date and drafts evidence requests per control owner. |
-| [`templates/`](templates/) | BIA, DR test plan, and chaos experiment templates in Markdown. |
-| [`sample/`](sample/) | Synthetic service inventory, dependency map, and control set with mappings and evidence. |
-| [`examples/`](examples/) | Output from the sample: [tiering report](examples/tiering-report.md), [control evidence report](examples/control-evidence-report.md), and a [drafted BIA](examples/bia-orders.md). |
+| [`templates/`](templates/) | BIA, continuity plan, activation exercise, DR test plan, and chaos experiment templates in Markdown. |
+| [`reference/`](reference/) | [Authority sources](reference/authority-sources.md): each continuity plan section mapped to free official sources: NIST SP 800-34, the FEMA Continuity Guidance Circular, and DORA. |
+| [`sample/`](sample/) | Synthetic service inventory, dependency map, on-call list, plan owner input, and control set with mappings and evidence. |
+| [`examples/`](examples/) | Output from the sample: [tiering report](examples/tiering-report.md), [control evidence report](examples/control-evidence-report.md), a [drafted BIA](examples/bia-orders.md), and a [drafted continuity plan](examples/continuity-plan-checkout.md). |
 
 ## Why dependency analysis matters
 
@@ -123,20 +125,29 @@ python -m controls.check sample/controls --as-of 2026-11-15
 
 **Your own data.** Most GRC platforms (ServiceNow GRC, Archer, and similar) and spreadsheet control libraries can export controls, framework mappings, and evidence or attestation records in roughly this shape. The framework requirement titles in the sample are short paraphrases. Use the official text from your licensed copy of each framework.
 
+## Continuity plans
+
+As a document, a continuity plan is mostly for auditors and regulators. The `continuity-plan` skill drafts it from the service inventory, dependency map, on-call data, and a page of [answers from the plan owner](sample/continuity-inputs.md), so it can be regenerated when the data changes and reviewed like code. A person still sets the activation criteria and workarounds, and approves the plan.
+
+The time saved goes into exercises. The [activation exercise template](templates/activation-exercise-template.md) records who was alerted, who answered, and how fast, then sends corrections back to the source data.
+
+In the sample, drafting the plan for online sales shows that the DNS team has no alternate on record, the call-out has never been exercised, one person is the alternate for two teams that must recover together, and five services Checkout depends on have recovery targets longer than the business can tolerate. See the [drafted plan](examples/continuity-plan-checkout.md) and the [authority sources](reference/authority-sources.md) behind each section.
+
 ## Claude Code skills
 
 The skills in `.claude/skills/` load automatically when Claude Code runs in this repository. Example prompts:
 
 - "Draft a BIA for the orders service."
+- "Draft a continuity plan for checkout."
 - "Plan a tabletop DR test for all Tier 1 services."
 - "Plan a DR test for loss of the message bus."
 - "Are we ready for the SOC 2 audit starting December 1? Draft the evidence requests."
 
-Each skill runs the relevant script first (tiering, or the control evidence checker), so drafts use current data and findings. The skills fill in what the data supports and mark everything else for the service or control owner to confirm. They do not invent impact ratings, RTOs, vendor SLAs, runbook steps, or evidence. [`examples/bia-orders.md`](examples/bia-orders.md) shows the output for one service.
+Each skill runs the relevant script first (tiering, or the control evidence checker), so drafts use current data and findings. The skills fill in what the data supports and mark everything else for the service or control owner to confirm. They do not invent impact ratings, RTOs, contacts, vendor SLAs, runbook steps, or evidence. [`examples/bia-orders.md`](examples/bia-orders.md) and [`examples/continuity-plan-checkout.md`](examples/continuity-plan-checkout.md) show the output for one service.
 
 ## Using your own data
 
-Export your service catalog and dependency data to the two CSV formats in `sample/`. Common sources are a CMDB, a service catalog such as Backstage, or the output of a dependency discovery tool. The `notes` and `business_function` columns are optional and are not used in calculations.
+Export your service catalog and dependency data to the CSV formats in `sample/`. For continuity plans, add an export from your on-call tool, and keep real contact data out of public repositories. Common sources are a CMDB, a service catalog such as Backstage, or the output of a dependency discovery tool. The `notes` and `business_function` columns are optional and are not used in calculations.
 
 ## Author
 
