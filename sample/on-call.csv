@@ -1,0 +1,26 @@
+team,role,order,name,phone,email,last_verified
+Incident Response,Incident commander,primary,Dana Whitfield,555-0101,dana.whitfield@example.com,2026-12-01
+Incident Response,Incident commander,alternate,Marcus Oyelaran,555-0102,marcus.oyelaran@example.com,2026-12-01
+Incident Response,Communications lead,primary,Priya Raman,555-0103,priya.raman@example.com,2026-12-01
+Incident Response,Communications lead,alternate,Tom Becker,555-0104,tom.becker@example.com,2026-12-01
+Commerce Eng,Service recovery,primary,Elena Duarte,555-0111,elena.duarte@example.com,2026-11-16
+Commerce Eng,Service recovery,alternate,Kofi Mensah,555-0112,kofi.mensah@example.com,2026-11-16
+Payments Eng,Service recovery,primary,Hannah Lindqvist,555-0113,hannah.lindqvist@example.com,2026-11-30
+Payments Eng,Service recovery,alternate,Rafael Ortiz,555-0114,rafael.ortiz@example.com,2026-11-30
+Supply Chain Eng,Service recovery,primary,Mei Tanaka,555-0115,mei.tanaka@example.com,2026-10-19
+Supply Chain Eng,Service recovery,alternate,Joel Freeman,555-0116,joel.freeman@example.com,2026-10-19
+Platform Eng,Service recovery,primary,Aisha Karim,555-0117,aisha.karim@example.com,2026-12-07
+Platform Eng,Service recovery,alternate,Ben Sorensen,555-0118,ben.sorensen@example.com,2026-12-07
+Security Eng,Service recovery,primary,Lucia Ferrante,555-0119,lucia.ferrante@example.com,2026-12-07
+Security Eng,Service recovery,alternate,Ben Sorensen,555-0118,ben.sorensen@example.com,2026-12-07
+Data Platform,Service recovery,primary,Omar Haddad,555-0121,omar.haddad@example.com,2026-11-09
+Data Platform,Service recovery,alternate,Grace Kimball,555-0122,grace.kimball@example.com,2026-06-10
+Network Eng,Service recovery,primary,Victor Nowak,555-0123,victor.nowak@example.com,2026-11-23
+Discovery Eng,Service recovery,primary,Sofia Almeida,555-0125,sofia.almeida@example.com,2026-11-02
+Discovery Eng,Service recovery,alternate,Ian Prescott,555-0126,ian.prescott@example.com,2026-11-02
+Engagement Eng,Service recovery,primary,Nadia Petrova,555-0127,nadia.petrova@example.com,2026-10-26
+Engagement Eng,Service recovery,alternate,Caleb Wright,555-0128,caleb.wright@example.com,2026-10-26
+Finance Systems,Service recovery,primary,Ruth Adeyemi,555-0129,ruth.adeyemi@example.com,2026-11-12
+Finance Systems,Service recovery,alternate,Paul Janssen,555-0130,paul.janssen@example.com,2026-11-12
+Support Ops,Service recovery,primary,Yuki Morgan,555-0131,yuki.morgan@example.com,2026-12-03
+Support Ops,Service recovery,alternate,Leo Castellano,555-0132,leo.castellano@example.com,2026-12-03
